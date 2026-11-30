@@ -550,7 +550,7 @@ resource "helm_release" "castai_umbrella_cast_managed" {
   set_sensitive = local.umbrella_set_sensitive
 
   lifecycle {
-    ignore_changes = [version]
+    ignore_changes = [set, version]
   }
 
   # Dependency on castai_agent is necessary so when changing var.umbrella_enabled to true,
@@ -761,7 +761,7 @@ resource "helm_release" "castai_evictor" {
   depends_on = [helm_release.castai_agent]
 
   lifecycle {
-    ignore_changes = [version]
+    ignore_changes = [set, version]
   }
 }
 
