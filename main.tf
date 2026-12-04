@@ -543,6 +543,7 @@ resource "helm_release" "castai_umbrella_cast_managed" {
   create_namespace = true
   repository       = var.castai_helm_repository
   chart            = "castai"
+  version          = var.umbrella_version
 
   timeout = 600
 
@@ -573,6 +574,7 @@ resource "helm_release" "castai_umbrella_self_managed" {
   create_namespace = true
   repository       = var.castai_helm_repository
   chart            = "castai"
+  version          = var.umbrella_version
 
   timeout = 600
 

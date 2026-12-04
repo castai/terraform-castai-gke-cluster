@@ -415,6 +415,12 @@ variable "umbrella_enabled" {
   }
 }
 
+variable "umbrella_version" {
+  type        = string
+  description = "Version of Cast AI Umbrella Helm chart to use. If not specified, the latest version will be used."
+  default     = null
+}
+
 variable "overwrite_existing_helm_releases" {
   type        = bool
   default     = false
