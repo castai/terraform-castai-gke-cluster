@@ -313,3 +313,23 @@ run "policy_settings_without_optional_nested_blocks" {
     error_message = "Evictor should remain independent and unset"
   }
 }
+
+run "scaling_policy_scope_passthrough" {
+  command = plan
+
+  variables {
+    target_service_account_email = "castai-gke-tf-abc12345@test-project.iam.gserviceaccount.com"
+    castai_service_account_email = "castai-gke-impersonator@castai-organization.iam.gserviceaccount.com"
+
+    workload_scaling_policies = {
+      scoped = {
+        scope = { preset = "SCOPE_PRESET_INSTANCE_TYPE" }
+      }
+    }
+  }
+
+  assert {
+    condition     = castai_workload_scaling_policy.this["scoped"].scope[0].preset == "SCOPE_PRESET_INSTANCE_TYPE"
+    error_message = "scope preset was not passed through to the scaling policy"
+  }
+}
