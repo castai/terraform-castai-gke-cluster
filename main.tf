@@ -185,6 +185,14 @@ resource "castai_node_template" "this" {
           cpu_limit_max_cores = try(resource_limits.value.cpu_limit_max_cores, 0)
         }
       }
+
+      dynamic "gcp" {
+        for_each = [for gcp in flatten([lookup(constraints.value, "gcp", [])]) : gcp if gcp != null]
+
+        content {
+          capacity_reservation_ids = try(gcp.value.capacity_reservation_ids, null)
+        }
+      }
     }
   }
 

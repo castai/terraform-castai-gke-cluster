@@ -333,3 +333,25 @@ run "scaling_policy_scope_passthrough" {
     error_message = "scope preset was not passed through to the scaling policy"
   }
 }
+
+run "gcp_capacity_reservation_ids_passthrough" {
+  command = plan
+
+  variables {
+    target_service_account_email = "castai-gke-tf-abc12345@test-project.iam.gserviceaccount.com"
+    castai_service_account_email = "castai-gke-impersonator@castai-organization.iam.gserviceaccount.com"
+
+    node_templates = {
+      reserved = {
+        constraints = {
+          gcp = { capacity_reservation_ids = ["1234567890123456789"] }
+        }
+      }
+    }
+  }
+
+  assert {
+    condition     = castai_node_template.this["reserved"].constraints[0].gcp[0].capacity_reservation_ids == tolist(["1234567890123456789"])
+    error_message = "GCP capacity reservation IDs were not passed through to the node template"
+  }
+}
