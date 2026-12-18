@@ -52,6 +52,7 @@ module "castai_gke_cluster" {
       max_pods_per_node = 110
       network_tags      = ["dev"]
       disk_type         = "pd-balanced"
+      min_cpu_platform  = "Intel Ice Lake" # GCP CPU platform name, not validated by the module
 
     }
   }
