@@ -711,6 +711,13 @@ All optional policy fields of the [`castai_evictor`](https://registry.terraform.
 
 `evictorEnabled` defaults to `false` when `evictor_settings` is null or `enabled` is unset. Set `evictor_settings.enabled = true` to allow evictions. When the evictor is disabled, the module sets `replicaCount = 0`.
 
+Requiring castai provider 10.4.0 or newer
+-----------------------------------------
+
+The module requires the `castai/castai` provider `>= 10.4.0`, because `node_configurations.<name>.min_cpu_platform` needs it. Provider 9.x is no longer supported. If your root module pins the provider below 10.4.0, `terraform init` fails until you raise the pin. Then run `terraform init -upgrade`.
+
+Provider 10.0.0 removed the `castai_cache_group`, `castai_cache_configuration` and `castai_cache_rule` resources and the `castai_cache_group` data source. This module does not use them. If your own configuration or state does, remove them while still on the older provider, as described in the [provider 10.0.0 release notes](https://github.com/castai/terraform-provider-castai/releases/tag/v10.0.0).
+
 # Examples
 
 Usage examples are located in [terraform provider repo](https://github.com/castai/terraform-provider-castai/tree/master/examples/gke)
@@ -721,7 +728,7 @@ Usage examples are located in [terraform provider repo](https://github.com/casta
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.9 |
-| <a name="requirement_castai"></a> [castai](#requirement\_castai) | >= 9.30.0 |
+| <a name="requirement_castai"></a> [castai](#requirement\_castai) | >= 10.4.0 |
 | <a name="requirement_google"></a> [google](#requirement\_google) | >= 2.49 |
 | <a name="requirement_helm"></a> [helm](#requirement\_helm) | >= 3.1.0 |
 | <a name="requirement_null"></a> [null](#requirement\_null) | >= 3.0 |
@@ -730,7 +737,7 @@ Usage examples are located in [terraform provider repo](https://github.com/casta
 
 | Name | Version |
 |------|---------|
-| <a name="provider_castai"></a> [castai](#provider\_castai) | >= 9.30.0 |
+| <a name="provider_castai"></a> [castai](#provider\_castai) | >= 10.4.0 |
 | <a name="provider_google"></a> [google](#provider\_google) | >= 2.49 |
 | <a name="provider_helm"></a> [helm](#provider\_helm) | >= 3.1.0 |
 | <a name="provider_null"></a> [null](#provider\_null) | >= 3.0 |
