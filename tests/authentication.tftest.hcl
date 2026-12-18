@@ -355,3 +355,32 @@ run "gcp_capacity_reservation_ids_passthrough" {
     error_message = "GCP capacity reservation IDs were not passed through to the node template"
   }
 }
+
+run "gke_min_cpu_platform_passthrough" {
+  command = plan
+
+  variables {
+    target_service_account_email = "castai-gke-tf-abc12345@test-project.iam.gserviceaccount.com"
+    castai_service_account_email = "castai-gke-impersonator@castai-organization.iam.gserviceaccount.com"
+
+    node_configurations = {
+      default = {
+        subnets          = ["projects/test-project/regions/us-central1/subnetworks/test"]
+        min_cpu_platform = "Intel Ice Lake"
+      }
+      unset = {
+        subnets = ["projects/test-project/regions/us-central1/subnetworks/test"]
+      }
+    }
+  }
+
+  assert {
+    condition     = castai_node_configuration.this["default"].gke[0].min_cpu_platform == "Intel Ice Lake"
+    error_message = "min_cpu_platform was not passed through to the node configuration"
+  }
+
+  assert {
+    condition     = castai_node_configuration.this["unset"].gke[0].min_cpu_platform == null
+    error_message = "min_cpu_platform must stay null when it is not set"
+  }
+}
