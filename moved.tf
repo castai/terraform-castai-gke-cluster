@@ -21,3 +21,11 @@ moved {
   from = helm_release.castai_live
   to   = helm_release.castai_live[0]
 }
+
+# The default node configuration can now be skipped, so the resource gained
+# a `count`. Setting set_default_node_configuration = false destroys any
+# previously created default node configuration.
+moved {
+  from = castai_node_configuration_default.this
+  to   = castai_node_configuration_default.this[0]
+}

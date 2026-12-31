@@ -711,6 +711,13 @@ All optional policy fields of the [`castai_evictor`](https://registry.terraform.
 
 `evictorEnabled` defaults to `false` when `evictor_settings` is null or `enabled` is unset. Set `evictor_settings.enabled = true` to allow evictions. When the evictor is disabled, the module sets `replicaCount = 0`.
 
+Default node configuration
+--------------------------
+
+The default node configuration is only set when `set_default_node_configuration = true` (the default). It takes the value from `default_node_configuration` or `default_node_configuration_name`. Set `set_default_node_configuration = false` when the module should not create or set a default node configuration; both `default_node_configuration` and `default_node_configuration_name` must then be empty.
+
+The resource moved to `castai_node_configuration_default.this[0]`; the `moved` block keeps existing state in place. If you set `set_default_node_configuration = false` on an existing installation that previously created the default node configuration, Terraform destroys that resource and removes the default configuration; check the plan before applying.
+
 # Examples
 
 Usage examples are located in [terraform provider repo](https://github.com/castai/terraform-provider-castai/tree/master/examples/gke)
@@ -836,6 +843,7 @@ Usage examples are located in [terraform provider repo](https://github.com/casta
 | <a name="input_pod_pinner_version"></a> [pod\_pinner\_version](#input\_pod\_pinner\_version) | Version of pod-pinner helm chart. Default latest | `string` | `null` | no |
 | <a name="input_project_id"></a> [project\_id](#input\_project\_id) | The project id from GCP | `string` | n/a | yes |
 | <a name="input_self_managed"></a> [self\_managed](#input\_self\_managed) | Whether CAST AI components' upgrades are managed by a customer; by default upgrades are managed CAST AI central system. WARNING: changing this after the module was created is not supported. | `bool` | `false` | no |
+| <a name="input_set_default_node_configuration"></a> [set\_default\_node\_configuration](#input\_set\_default\_node\_configuration) | Set the default node configuration to what is provided via default\_node\_configuration or default\_node\_configuration\_name. Setting this to false on an existing installation removes the default node configuration. | `bool` | `true` | no |
 | <a name="input_spot_handler_values"></a> [spot\_handler\_values](#input\_spot\_handler\_values) | List of YAML formatted string values for spot-handler helm chart | `list(string)` | `[]` | no |
 | <a name="input_spot_handler_version"></a> [spot\_handler\_version](#input\_spot\_handler\_version) | Version of castai-spot-handler helm chart. Default latest | `string` | `null` | no |
 | <a name="input_storage_autoscaler_values"></a> [storage\_autoscaler\_values](#input\_storage\_autoscaler\_values) | List of YAML formatted string values for castai-storage-autoscaler helm chart | `list(string)` | `[]` | no |
