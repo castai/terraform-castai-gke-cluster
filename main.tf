@@ -60,8 +60,10 @@ resource "castai_node_configuration" "this" {
 }
 
 resource "castai_node_configuration_default" "this" {
+  count = var.set_default_node_configuration ? 1 : 0
+
   cluster_id       = castai_gke_cluster.castai_cluster.id
-  configuration_id = var.default_node_configuration_name != "" ? castai_node_configuration.this[var.default_node_configuration_name].id : var.default_node_configuration
+  configuration_id = (var.default_node_configuration_name == null ? "" : var.default_node_configuration_name) != "" ? castai_node_configuration.this[(var.default_node_configuration_name == null ? "" : var.default_node_configuration_name)].id : (var.default_node_configuration == null ? "" : var.default_node_configuration)
 }
 
 resource "castai_node_template" "this" {
